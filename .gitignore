@@ -1,0 +1,30 @@
+# ── 비밀정보 / 배포별 설정 (커밋 금지) ──
+.env
+.env.local
+.env.dev
+!.env.example
+vertica/mysql.conf
+vertica/vertica.conf
+vertica/manage.xlsx
+~$*
+
+# ── Python ──
+.venv/
+__pycache__/
+*.pyc
+
+# ── 생성 산출물 ──
+vertica/ddl/
+.cdc.log
+.cdc.pid
+dist/
+
+# ── 대용량 바이너리 (별도 취득 — README 참고) ──
+scripts/*.tar.gz
+*.tar
+wheelhouse/
+
+# ── IDE / OS ──
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,10 @@
+# Vertica 적재 대상 접속 (vertica/vertica.conf 로 복사). 인라인 주석 금지. chmod 600 권장.
+host=
+port=5433
+user=dbadmin
+password=
+database=
+# 기본 타겟 스키마(대문자). manage.xlsx 의 TGT_SCHEMA 가 비면 이 값 사용
+schema=CDC
+# Kafka 컨슈머 그룹(오프셋 추적). 환경별 고유
+group=cdc-vertica

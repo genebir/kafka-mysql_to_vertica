@@ -1,0 +1,16 @@
+services:
+  connect:
+    image: quay.io/debezium/connect:3.5
+    ports: ["8083:8083"]
+#    network_mode: "host"
+    environment:
+      BOOTSTRAP_SERVERS: 192.168.56.3:9092     # ← 이미 떠 있는 카프카 주소
+      GROUP_ID: krw-cdc
+      CONFIG_STORAGE_TOPIC: _connect_configs
+      OFFSET_STORAGE_TOPIC: _connect_offsets
+      STATUS_STORAGE_TOPIC: _connect_status
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+

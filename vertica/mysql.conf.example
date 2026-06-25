@@ -1,0 +1,5 @@
+# 소스 MySQL 접속 (vertica/mysql.conf 로 복사). 인라인 주석 금지. chmod 600 권장.
+host=
+port=3306
+user=debezium
+password=

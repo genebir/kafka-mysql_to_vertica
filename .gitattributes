@@ -1,0 +1,8 @@
+# 전 파일 LF 강제 (셸/파이썬 CRLF 깨짐 방지)
+* text=auto eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+vsync  text eol=lf
+*.xlsx binary
+*.tar  binary
+*.gz   binary

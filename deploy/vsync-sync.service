@@ -1,0 +1,25 @@
+# vsync 상주 적재기 (Kafka → Vertica). at-least-once: 크래시 시 systemd 재시작 → 마지막 커밋부터 재처리.
+# 설치:
+#   1) <PATH>/<ENV>/<USER> 치환
+#   2) sudo cp deploy/vsync-sync.service /etc/systemd/system/
+#   3) sudo systemctl daemon-reload && sudo systemctl enable --now vsync-sync
+#   상태/로그:  systemctl status vsync-sync   journalctl -u vsync-sync -f
+[Unit]
+Description=vsync CDC loader (Kafka -> Vertica)
+After=network-online.target
+Wants=network-online.target
+# 과도한 재시작 루프 방지(5분에 5회 초과 시 정지)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=<USER>
+WorkingDirectory=<PATH>/krw-cdc
+# --interval N: 빈 폴 시 N초 대기하며 상주. COPY 실패는 내부 재시도, 소진 시 종료→아래 Restart로 복구.
+ExecStart=<PATH>/krw-cdc/vsync sync --env <ENV> --interval 5
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
