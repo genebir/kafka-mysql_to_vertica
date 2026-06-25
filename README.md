@@ -1,4 +1,4 @@
-# krw-cdc — MySQL → Kafka → Vertica CDC 파이프라인
+# kafka-mysql_to_vertica — MySQL → Kafka → Vertica CDC 파이프라인
 
 MySQL 변경분(CDC)을 **Debezium**으로 Kafka에 싣고, **`vsync`**(Python)가 **Vertica**로 적재한다.
 운영자는 **엑셀 관리파일 하나(`vertica/manage.xlsx`)** 로 수집 대상·컬럼 매핑·타겟 테이블을 제어한다.

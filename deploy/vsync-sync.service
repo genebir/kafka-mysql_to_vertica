@@ -15,9 +15,9 @@ StartLimitBurst=5
 [Service]
 Type=simple
 User=<USER>
-WorkingDirectory=<PATH>/krw-cdc
+WorkingDirectory=<APP_DIR>
 # --interval N: 빈 폴 시 N초 대기하며 상주. COPY 실패는 내부 재시도, 소진 시 종료→아래 Restart로 복구.
-ExecStart=<PATH>/krw-cdc/vsync sync --env <ENV> --interval 5
+ExecStart=<APP_DIR>/vsync sync --env <ENV> --interval 5
 Restart=always
 RestartSec=5
 

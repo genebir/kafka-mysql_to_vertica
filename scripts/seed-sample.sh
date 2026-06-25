@@ -119,4 +119,4 @@ DELETE FROM TB_TIMBAS006 WHERE MSTR_ID='$K2';
 SQL
 echo "  · DELETE 완료 ($K2)"
 
-echo "끝. 토픽 확인: krw_cdc_local.${DB}.TB_TIMBAS00X (op=c/u/d 이벤트가 보여야 정상)"
+echo "끝. 토픽 확인: ${TOPIC_PREFIX}.${DB}.TB_TIMBAS00X (op=c/u/d 이벤트가 보여야 정상)"
